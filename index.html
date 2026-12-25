@@ -1,0 +1,1825 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ludus for law — 本地 AI 法律办案工作台</title>
+  <meta
+    name="description"
+    content="为执业律师打造的本地优先 AI 办案工作台。案卷留在本机，原件只读，法条必查，金额必算，8 专员 /Swarm 并行协作，直接交付可提交法律文书。"
+  />
+  <style>
+    :root {
+      --bg: #FAF9F6;
+      --surface: #FFFFFF;
+      --surface-soft: #F3F2EC;
+      --ink: #171715;
+      --ink-2: #595852;
+      --ink-3: #8A8880;
+      --line: #E6E4DC;
+      --line-strong: #1C1C19;
+      --mint: #A7F3D0;
+      --mint-soft: #ECFDF5;
+      --forest: #1F513F;
+      --forest-soft: #EAF3EE;
+      --crimson: #B42318;
+      --crimson-soft: #FEF2F2;
+      --blue: #1D4ED8;
+      --blue-soft: #EBF3FE;
+      --purple: #6D28D9;
+      --purple-soft: #F3EEFE;
+      --obsidian: #111110;
+      --obsidian-ink: #F5F4F0;
+      --obsidian-muted: #98968E;
+      --obsidian-line: rgba(245, 244, 240, 0.12);
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-cursor: cubic-bezier(0.22, 1, 0.36, 1);
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+      --font-mono: "SF Mono", "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      overflow-x: hidden;
+      font-feature-settings: "dlig" 0;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+
+    /* ---------- Fixed-Height Glass Nav (Zero CLS) ---------- */
+    .nav {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 40;
+      height: 52px;
+      background: rgba(250, 249, 246, 0.82);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid rgba(23, 23, 21, 0.06);
+    }
+
+    .nav-inner {
+      max-width: 1060px;
+      height: 52px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      height: 20px;
+      color: var(--ink);
+    }
+
+    .nav-brand svg {
+      height: 20px;
+      width: 118px;
+      display: block;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      font-size: 13px;
+      color: var(--ink-2);
+    }
+
+    .nav-links a { transition: color 0.16s ease; }
+    .nav-links a:hover { color: var(--ink); }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      height: 30px;
+      padding: 0 14px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #FAF9F6;
+      font-size: 12.5px;
+      font-weight: 500;
+      transition: transform 0.2s var(--ease), background 0.16s ease;
+    }
+
+    .nav-cta:hover { background: #2D2D29; transform: translateY(-0.5px); }
+
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ---------- Chapter 1: Minimalist Hero + Choreographed Base44 Demo ---------- */
+    .hero {
+      position: relative;
+      padding: 78px 0 84px;
+      overflow: hidden;
+    }
+
+    .hero-watermark {
+      position: absolute;
+      top: 44px;
+      left: 50%;
+      width: 520px;
+      height: 520px;
+      transform: translate3d(-50%, 0, 0);
+      color: var(--ink);
+      opacity: 0.026;
+      pointer-events: none;
+      will-change: transform;
+      animation: gentleDrift 16s ease-in-out infinite;
+    }
+
+    @keyframes gentleDrift {
+      0%, 100% { transform: translate3d(-50%, 0px, 0); }
+      50% { transform: translate3d(-50%, -10px, 0); }
+    }
+
+    .hero-head {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      max-width: 740px;
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+    }
+
+    .eyebrow-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--forest);
+    }
+
+    .hero-title {
+      margin: 14px 0 0;
+      font-size: clamp(38px, 5.2vw, 56px);
+      font-weight: 600;
+      line-height: 1.08;
+      letter-spacing: -0.036em;
+      color: var(--ink);
+    }
+
+    .hero-title .soft { color: #7B7971; }
+
+    .hero-sub {
+      margin: 14px auto 0;
+      max-width: 560px;
+      font-size: 16.5px;
+      line-height: 1.6;
+      color: var(--ink-2);
+    }
+
+    .hero-actions {
+      margin-top: 22px;
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 44px;
+      padding: 0 24px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #FAF9F6;
+      font-size: 14.5px;
+      font-weight: 500;
+      transition: transform 0.2s var(--ease), background 0.16s ease, box-shadow 0.22s ease;
+    }
+
+    .btn-primary:hover {
+      background: #2C2C28;
+      transform: translateY(-1px);
+      box-shadow: 0 14px 32px rgba(23, 23, 21, 0.14);
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 44px;
+      padding: 0 18px;
+      border-radius: 999px;
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--ink);
+      transition: background 0.16s ease;
+    }
+
+    .btn-ghost:hover { background: rgba(23, 23, 21, 0.05); }
+
+    /* ---------- Choreographed Base44-Style Stage (Rigid Fixed Height = 0.000 CLS) ---------- */
+    .demo-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 960px;
+      margin: 32px auto 0;
+    }
+
+    .scene-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .scene-tab {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 34px;
+      padding: 0 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink-2);
+      background: transparent;
+      border: 1px solid transparent;
+      overflow: hidden;
+      transition: color 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .scene-tab:hover { color: var(--ink); background: rgba(23, 23, 21, 0.04); }
+
+    .scene-tab.active {
+      color: var(--ink);
+      background: var(--surface);
+      border-color: var(--line);
+      box-shadow: 0 2px 8px rgba(23, 23, 21, 0.04);
+    }
+
+    .scene-tab .num {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--ink-3);
+    }
+
+    .scene-tab .progress-bar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background: var(--forest);
+      transform-origin: left center;
+      transform: scaleX(0);
+      opacity: 0;
+    }
+
+    .scene-tab.active .progress-bar {
+      opacity: 1;
+      animation: tabProgress 5.2s linear forwards;
+    }
+
+    @keyframes tabProgress {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+
+    .app-stage {
+      position: relative;
+      height: 500px;
+      border-radius: 22px;
+      border: 1px solid rgba(23, 23, 21, 0.1);
+      background: var(--surface);
+      box-shadow:
+        0 40px 100px -28px rgba(23, 23, 21, 0.15),
+        0 8px 24px -8px rgba(23, 23, 21, 0.05);
+      overflow: hidden;
+      contain: layout paint;
+    }
+
+    .app-bar {
+      height: 40px;
+      padding: 0 16px;
+      background: #FAF9F6;
+      border-bottom: 1px solid #EFECE4;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .dots { display: flex; gap: 7px; }
+    .dots i { width: 9.5px; height: 9.5px; border-radius: 50%; background: #E1DED4; display: block; }
+
+    .bar-title {
+      font-size: 12px;
+      color: var(--ink-3);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .bar-title strong { color: var(--ink); font-weight: 500; }
+
+    .bar-badge {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--forest);
+      background: var(--forest-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .app-grid {
+      display: grid;
+      grid-template-columns: 208px 1fr;
+      height: 460px;
+      background: #FDFCF9;
+    }
+
+    .app-side {
+      border-right: 1px solid #EFECE4;
+      background: #FAF9F6;
+      padding: 16px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .side-kicker {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      color: var(--ink-3);
+      text-transform: uppercase;
+      padding: 0 8px;
+    }
+
+    .side-list { display: flex; flex-direction: column; gap: 3px; margin-top: 6px; }
+
+    .side-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 9px;
+      border-radius: 8px;
+      font-size: 12px;
+      color: var(--ink-2);
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .side-row.hi {
+      background: #EFECE4;
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .side-row .tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--ink-3);
+    }
+
+    .side-row .tag.ok { color: var(--forest); }
+
+    /* Absolute Cross-Fade Canvas (Zero CLS between scenes!) */
+    .stage-canvas {
+      position: relative;
+      height: 460px;
+      overflow: hidden;
+    }
+
+    .scene-layer {
+      position: absolute;
+      inset: 0;
+      padding: 26px 34px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      opacity: 0;
+      transform: translate3d(0, 8px, 0);
+      pointer-events: none;
+      transition: opacity 0.45s var(--ease), transform 0.45s var(--ease);
+    }
+
+    .scene-layer.active {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+      pointer-events: auto;
+    }
+
+    /* Scene 1: Drag + Token Composer */
+    .s1-center {
+      margin: auto 0;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .s1-headline {
+      font-size: 22px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      text-align: center;
+    }
+
+    .composer-live {
+      border-radius: 16px;
+      border: 1px solid #DFDDD4;
+      background: #FFFFFF;
+      padding: 16px 18px 14px;
+      box-shadow: 0 8px 24px -10px rgba(23, 23, 21, 0.08);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .composer-live.drag-ring {
+      border-color: var(--forest);
+      box-shadow: 0 0 0 3px rgba(31, 81, 63, 0.12);
+    }
+
+    .composer-line {
+      min-height: 52px;
+      font-size: 14.5px;
+      line-height: 1.7;
+      color: var(--ink);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 9px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      opacity: 0;
+      transform: scale(0.88);
+      transition: opacity 0.28s var(--ease), transform 0.28s var(--ease);
+    }
+
+    .chip.show { opacity: 1; transform: scale(1); }
+    .chip-red { background: var(--crimson-soft); color: var(--crimson); border: 1px solid #F5C2BE; }
+    .chip-gray { background: #EFECE4; color: #363530; border: 1px solid #DFDCD2; }
+    .chip-blue { background: var(--blue-soft); color: var(--blue); border: 1px solid #C8DDFC; }
+    .chip-purple { background: var(--purple-soft); color: var(--purple); border: 1px solid #DDD2FD; }
+
+    .composer-foot {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid #F3F1EA;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--ink-3);
+    }
+
+    .send-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      transition: transform 0.2s var(--ease);
+    }
+
+    .send-btn.pressed { transform: scale(0.88); }
+
+    .drag-ghost {
+      position: absolute;
+      left: 24px;
+      top: 90px;
+      z-index: 15;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      background: #FFFFFF;
+      border: 1px solid #D5D2C7;
+      box-shadow: 0 12px 28px rgba(23, 23, 21, 0.14);
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink);
+      opacity: 0;
+      transform: translate3d(0, 0, 0) scale(0.95);
+      pointer-events: none;
+      transition: transform 0.9s var(--ease-cursor), opacity 0.22s ease;
+    }
+
+    /* Scene 2: Swarm Parallel -> Auto-Fold into Clean Conclusion */
+    .swarm-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .fold-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      padding: 6px 12px;
+      border-radius: 9px;
+      background: #F6F5F0;
+      border: 1px solid #EAE7DF;
+      font-size: 12px;
+      color: var(--ink-2);
+    }
+
+    .fold-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--forest);
+    }
+
+    .swarm-rows {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+      transition: opacity 0.35s var(--ease), transform 0.35s var(--ease);
+    }
+
+    .swarm-rows.folded {
+      opacity: 0.35;
+      transform: scale(0.985);
+    }
+
+    .sp-card {
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid #ECEAE2;
+      background: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12.5px;
+    }
+
+    .sp-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .sp-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #10B981;
+      flex-shrink: 0;
+    }
+
+    .sp-status {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--forest);
+      flex-shrink: 0;
+    }
+
+    .clean-conclusion {
+      margin-top: 14px;
+      padding: 16px 18px;
+      border-radius: 14px;
+      border: 1px solid #EAE7DF;
+      background: #FFFFFF;
+      font-size: 14px;
+      line-height: 1.7;
+      opacity: 0;
+      transform: translate3d(0, 10px, 0);
+      transition: opacity 0.45s var(--ease), transform 0.45s var(--ease);
+    }
+
+    .clean-conclusion.show { opacity: 1; transform: translate3d(0, 0, 0); }
+
+    .cite {
+      display: inline-flex;
+      padding: 0 7px;
+      margin: 0 2px;
+      border-radius: 6px;
+      background: #F2F1EC;
+      border: 1px solid var(--line);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-2);
+    }
+
+    /* Scene 3: Live Calc + Word Redline Track Changes */
+    .s3-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin: auto 0;
+    }
+
+    .calc-card {
+      padding: 16px 18px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: #FFFFFF;
+    }
+
+    .calc-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .seg {
+      display: inline-flex;
+      padding: 2px;
+      border-radius: 999px;
+      background: #F3F2EC;
+      gap: 2px;
+    }
+
+    .seg button {
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      color: var(--ink-2);
+      transition: all 0.2s ease;
+    }
+
+    .seg button.active {
+      background: #FFFFFF;
+      color: var(--ink);
+      font-weight: 500;
+      box-shadow: 0 1px 3px rgba(23, 23, 21, 0.08);
+    }
+
+    .metrics {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .metric {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #FAF9F6;
+    }
+
+    .metric .lbl { font-size: 11px; color: var(--ink-3); }
+    .metric .val {
+      margin-top: 3px;
+      font-size: 19px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+    .metric .val.green { color: var(--forest); }
+
+    .redline-card {
+      padding: 15px 18px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: #FFFFFF;
+      font-size: 13.5px;
+      line-height: 1.75;
+    }
+
+    .rl-del {
+      background: #FEE4E2;
+      color: #B42318;
+      text-decoration: line-through;
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    .rl-ins {
+      background: #DCFCE7;
+      color: #166534;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-weight: 500;
+    }
+
+    .rl-comment {
+      margin-top: 8px;
+      padding: 7px 11px;
+      border-left: 2.5px solid var(--forest);
+      background: #F6FBF8;
+      font-size: 12px;
+      color: var(--ink-2);
+    }
+
+    /* Scene 4: Natural Language Everything */
+    .s4-wrap {
+      margin: auto 0;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .s4-user {
+      align-self: flex-end;
+      max-width: 84%;
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: #EFECE4;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .s4-reply {
+      padding: 16px 18px;
+      border-radius: 14px;
+      border: 1px solid #D3E8DD;
+      background: #F4FAF7;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13.5px;
+      color: var(--forest);
+      opacity: 0;
+      transform: translate3d(0, 8px, 0);
+      transition: opacity 0.4s var(--ease), transform 0.4s var(--ease);
+    }
+
+    .s4-reply.show { opacity: 1; transform: translate3d(0, 0, 0); }
+
+    /* Animated Base44-style Cursor Overlay (GPU-only transform) */
+    .demo-cursor {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 30;
+      pointer-events: none;
+      transform: translate3d(680px, 380px, 0);
+      transition: transform 0.82s var(--ease-cursor), opacity 0.25s ease;
+      will-change: transform;
+    }
+
+    .cursor-ripple {
+      position: absolute;
+      top: -6px;
+      left: -6px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid var(--forest);
+      opacity: 0;
+      transform: scale(0.3);
+    }
+
+    .cursor-ripple.pop {
+      animation: ripplePop 0.55s var(--ease) forwards;
+    }
+
+    @keyframes ripplePop {
+      0% { opacity: 0.75; transform: scale(0.3); }
+      100% { opacity: 0; transform: scale(1.9); }
+    }
+
+    /* ---------- Chapter 2: Minimalist Signal-Flow Architecture (Inspired by Reference Image) ---------- */
+    .arch-section {
+      padding: 120px 0 128px;
+      border-top: 1px solid #EFECE4;
+    }
+
+    .center { text-align: center; }
+
+    .section-title {
+      margin: 14px 0 0;
+      font-size: clamp(32px, 4.4vw, 52px);
+      font-weight: 600;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+    }
+
+    .section-sub {
+      margin: 16px auto 0;
+      max-width: 520px;
+      font-size: 17px;
+      line-height: 1.62;
+      color: var(--ink-2);
+    }
+
+    .arch-canvas {
+      position: relative;
+      max-width: 920px;
+      margin: 56px auto 0;
+      padding: 8px 0 0;
+    }
+
+    .arch-top {
+      max-width: 440px;
+      margin: 0 auto;
+      border-radius: 14px;
+      border: 1.5px solid var(--line-strong);
+      background: var(--surface);
+      overflow: hidden;
+      box-shadow: 0 16px 40px -22px rgba(23, 23, 21, 0.14);
+    }
+
+    .arch-band {
+      height: 36px;
+      padding: 0 14px;
+      background: var(--mint);
+      border-bottom: 1.5px solid var(--line-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .arch-top-body {
+      padding: 16px 18px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .arch-brief {
+      font-size: 12.5px;
+      color: var(--ink-2);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .arch-signoff-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 30px;
+      padding: 0 12px;
+      border-radius: 7px;
+      border: 1.5px solid var(--line-strong);
+      background: var(--mint);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      width: fit-content;
+    }
+
+    .arch-judge-box {
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: #FAF9F6;
+      font-size: 11.5px;
+      line-height: 1.5;
+    }
+
+    .arch-judge-box b { display: block; color: var(--ink); font-size: 12px; }
+    .arch-judge-box span { color: var(--ink-3); font-family: var(--font-mono); font-size: 10px; }
+
+    .arch-bus-wrap {
+      position: relative;
+      height: 176px;
+      width: 100%;
+    }
+
+    .arch-bus-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .bus-base {
+      fill: none;
+      stroke: #B8F2D6;
+      stroke-width: 3.2;
+      stroke-linecap: round;
+    }
+
+    .bus-pulse {
+      fill: none;
+      stroke: #1F513F;
+      stroke-width: 3.2;
+      stroke-linecap: round;
+      stroke-dasharray: 28 240;
+      animation: busFlow 2.6s linear infinite;
+    }
+
+    .bus-pulse.delay { animation-delay: -1.3s; }
+
+    @keyframes busFlow {
+      from { stroke-dashoffset: 0; }
+      to { stroke-dashoffset: 268; }
+    }
+
+    .arch-core-pill {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 26px;
+      border-radius: 14px;
+      background: #141413;
+      color: #FAF9F6;
+      box-shadow: 0 20px 44px -12px rgba(20, 20, 19, 0.35);
+      white-space: nowrap;
+    }
+
+    .arch-core-pill svg {
+      width: 28px;
+      height: 28px;
+      color: var(--mint);
+      flex-shrink: 0;
+    }
+
+    .arch-core-title {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+    }
+
+    .arch-core-sub {
+      font-size: 11.5px;
+      color: #A6A49B;
+      margin-top: 2px;
+    }
+
+    .arch-bottom {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+
+    .arch-pillar {
+      border-radius: 14px;
+      border: 1.5px solid var(--line-strong);
+      background: var(--surface);
+      overflow: hidden;
+      transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
+    }
+
+    .arch-pillar:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 42px -20px rgba(23, 23, 21, 0.14);
+    }
+
+    .pillar-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .pillar-cell {
+      padding: 18px 10px 16px;
+      text-align: center;
+      border-right: 1px solid #ECEAE2;
+      border-bottom: 1px solid #ECEAE2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--ink-2);
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .pillar-cell:nth-child(3n) { border-right: 0; }
+    .pillar-cell:nth-child(n+4) { border-bottom: 0; }
+
+    .pillar-cell:hover,
+    .pillar-cell.active {
+      background: var(--mint-soft);
+      color: var(--ink);
+    }
+
+    .pillar-cell svg {
+      width: 22px;
+      height: 22px;
+      color: var(--ink);
+      stroke-width: 1.6;
+    }
+
+    .arch-caption {
+      margin: 22px auto 0;
+      height: 24px;
+      text-align: center;
+      font-size: 13.5px;
+      color: var(--ink-2);
+    }
+
+    /* ---------- Chapter 3: Obsidian Privacy Spec Sheet ---------- */
+    .obsidian {
+      position: relative;
+      background: var(--obsidian);
+      color: var(--obsidian-ink);
+      padding: 132px 0;
+      overflow: hidden;
+    }
+
+    .obsidian-mark {
+      position: absolute;
+      right: -120px;
+      top: 50%;
+      width: 520px;
+      height: 520px;
+      transform: translateY(-50%);
+      color: #FFFFFF;
+      opacity: 0.032;
+      pointer-events: none;
+    }
+
+    .obsidian .eyebrow,
+    .obsidian .section-sub { color: var(--obsidian-muted); margin-left: 0; }
+    .obsidian .section-title { color: var(--obsidian-ink); }
+
+    .spec-list {
+      margin-top: 52px;
+      border-top: 1px solid var(--obsidian-line);
+    }
+
+    .spec-row {
+      display: grid;
+      grid-template-columns: 84px 220px 1fr;
+      align-items: baseline;
+      gap: 24px;
+      padding: 24px 0;
+      border-bottom: 1px solid var(--obsidian-line);
+    }
+
+    .spec-num { font-family: var(--font-mono); font-size: 12px; color: var(--obsidian-muted); }
+    .spec-name { font-size: 19px; font-weight: 500; letter-spacing: -0.02em; }
+    .spec-desc { margin: 0; font-size: 15px; line-height: 1.65; color: var(--obsidian-muted); }
+
+    /* ---------- Chapter 4: Minimalist Closing & Footer ---------- */
+    .closing {
+      padding: 132px 0 96px;
+      text-align: center;
+    }
+
+    .closing-mark {
+      width: 42px;
+      height: 42px;
+      margin: 0 auto 20px;
+      color: var(--ink);
+      display: block;
+    }
+
+    .platforms {
+      margin-top: 18px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-3);
+    }
+
+    .beta-note {
+      margin: 24px auto 0;
+      max-width: 470px;
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: var(--ink-3);
+    }
+
+    .footer {
+      border-top: 1px solid #EFECE4;
+      padding: 28px 0 40px;
+      font-size: 12.5px;
+      color: var(--ink-3);
+    }
+
+    .footer-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-links { display: flex; gap: 22px; }
+    .footer-links a:hover { color: var(--ink); }
+
+    /* ---------- Modal ---------- */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(23, 23, 21, 0.36);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      width: 100%;
+      max-width: 420px;
+      border-radius: 22px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 30px;
+      text-align: center;
+      box-shadow: 0 32px 80px rgba(23, 23, 21, 0.22);
+    }
+
+    .modal h3 { margin: 14px 0 8px; font-size: 21px; font-weight: 600; letter-spacing: -0.02em; }
+    .modal p { margin: 0; font-size: 13.5px; line-height: 1.65; color: var(--ink-2); }
+    .modal-btns { margin-top: 22px; display: flex; flex-direction: column; gap: 8px; }
+    .modal-btns a, .modal-btns button { width: 100%; justify-content: center; }
+
+    @media (max-width: 820px) {
+      .nav-links { display: none; }
+      .hero { padding: 92px 0 68px; }
+      .app-stage { height: 540px; }
+      .app-grid { grid-template-columns: 1fr; height: 500px; }
+      .app-side, .demo-cursor, .drag-ghost { display: none; }
+      .stage-canvas { height: 500px; }
+      .scene-layer { padding: 20px; }
+      .swarm-rows, .metrics, .arch-bottom, .arch-top-body { grid-template-columns: 1fr; }
+      .spec-row { grid-template-columns: 1fr; gap: 6px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .hero-watermark, .bus-pulse, .scene-tab.active .progress-bar { animation: none; }
+      .demo-cursor { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <a href="#top" class="nav-brand" aria-label="Ludus for law">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="-286 -44 518 88" width="118" height="20" role="img" aria-label="Ludus for law">
+          <g fill="currentColor" transform="translate(-246.8316 0)">
+            <g transform="scale(0.389)" fill="none" stroke="currentColor" stroke-width="9.6" stroke-linejoin="round" stroke-linecap="round">
+              <path d="M0 98.5Q-3 98.5 -7 96.3L-81 55.2Q-88 51.3 -88 43.5V-43.5Q-88 -51.3 -81 -55.2L-7 -96.3Q-3 -98.5 0 -98.5" />
+              <path d="M0 98.5Q-3 98.5 -7 96.3L-81 55.2Q-88 51.3 -88 43.5V-43.5Q-88 -51.3 -81 -55.2L-7 -96.3Q-3 -98.5 0 -98.5" transform="scale(-1 1)" />
+              <path d="M0 98.5V0" /><path d="M0 0L-86.7 -49.1" /><path d="M0 0L-86.7 -49.1" transform="scale(-1 1)" /><path d="M-44 -75.75L44 -25.1" />
+            </g>
+            <g fill-rule="evenodd" transform="translate(76 1.5) scale(0.315) translate(-276.55 -437.575)">
+              <path d="M276.55 357.55H302.4V495.65H385.9V520.8H276.55Z" />
+              <path d="M403.7 402H428.15V470.3C428.15 489.8 437.65 499.5 456.6 499.5C477.9 499.5 493.15 485.5 493.15 465.4V402H517.75V520.8H493.85V503.85C483.7 516.5 468.9 523.35 449.5 523.35C419.7 523.35 403.7 505.5 403.7 477.35Z" />
+              <path d="M637.55 351.65H662.6V520.8H638.6V503.9C628.3 516.25 614.1 523.35 595.8 523.35C562.85 523.35 537.55 496.15 537.55 460.85C537.55 425.25 562.6 397.95 595.85 397.95C613.4 397.95 627.25 404.5 637.55 416.4ZM600.45 422.5C578.7 422.5 562.7 438.65 562.7 460.85C562.7 483.2 578.5 499.55 600.45 499.55C622.1 499.55 638.35 483.15 638.35 460.85C638.35 438.45 622.4 422.5 600.45 422.5Z" />
+              <path transform="translate(283.9 0)" d="M403.7 402H428.15V470.3C428.15 489.8 437.65 499.5 456.6 499.5C477.9 499.5 493.15 485.5 493.15 465.4V402H517.75V520.8H493.85V503.85C483.7 516.5 468.9 523.35 449.5 523.35C419.7 523.35 403.7 505.5 403.7 477.35Z" />
+              <path d="M819.6 488.3L842.7 484.25C846.85 496 856.8 502.15 874.6 502.15C890.8 502.15 900.1 497.15 900.1 487.4C900.1 477.95 890.15 474.6 868.25 470.85C839.2 466.1 822.5 457.35 822.5 435.05C822.5 412.1 841.7 397.65 870.85 397.65C898.4 397.65 916.35 410.25 921.4 430.55L898.95 436.55C895.35 425.75 886.25 419.35 870.85 419.35C855.7 419.35 846.9 424.65 846.9 433.7C846.9 442.5 855.1 445.45 878.7 449.2C908.3 453.9 924.9 463.75 924.9 486.45C924.9 509.15 905.1 523.5 873.2 523.5C844.45 523.5 825.65 510.85 819.6 488.3Z" />
+            </g>
+            <g fill-rule="evenodd" transform="translate(76 1.5) scale(0.315) translate(-276.55 -437.575)">
+              <path d="M1004.1 510.05L1021.4 427.25H1003.25L1005.55 416.3H1023.7L1026.5 403.05C1030.7 383.05 1042.85 373.35 1061.85 373.35C1066.8 373.35 1071.1 373.95 1075.3 375.15L1072.1 385.8C1068.6 384.7 1065.15 384.2 1061.6 384.2C1048.5 384.2 1041.65 390.9 1038.75 404.4L1036.2 416.3H1062.65L1060.3 427.25H1033.9L1016.6 510.05Z" />
+              <path d="M1109.2 414.1C1135.2 414.1 1152.1 431.4 1152.1 455.85C1152.1 486.65 1127.9 512 1095.5 512C1069.85 512 1052.85 494.25 1052.85 469.8C1052.85 438.75 1077.1 414.1 1109.2 414.1ZM1108.5 425.45C1083.75 425.45 1065.15 445.8 1065.15 469.75C1065.15 488.3 1077.3 500.85 1096.7 500.85C1121.15 500.85 1139.6 480.05 1139.6 456.5C1139.6 438.55 1127.9 425.45 1108.5 425.45Z" />
+              <path d="M1156.25 510.05L1175.6 416.3H1187.3L1183.6 434.4C1193.8 420 1205.2 414.9 1218.3 414.9C1221.25 414.9 1223.3 415.25 1225.5 415.55L1223.1 427.3C1220.35 426.95 1217.65 426.75 1215.35 426.75C1196.45 426.75 1182.1 440.35 1178.15 459.6L1168.1 510.05Z" />
+              <path d="M1253.75 510.05L1282.4 374.65H1294.8L1266.15 510.05Z" />
+              <path d="M1300.45 434.85C1310.35 421.2 1324.35 414.1 1342.15 414.1C1368.4 414.1 1380.65 428 1376 451.35L1365.15 510.05H1353.35L1356.4 494.1C1346.45 506 1333.05 511.8 1317.65 511.8C1298.75 511.8 1287.7 501.1 1287.7 486.2C1287.7 465.4 1305.95 452.35 1333.25 452.35H1363.35L1364.15 447.6C1366.35 433.25 1358.35 425.05 1340.65 425.05C1327.3 425.05 1317.7 430 1309.9 440.25ZM1361.5 462.9H1332.65C1312.05 462.9 1300.35 471 1300.35 484.95C1300.35 495.1 1307.45 501.15 1319.65 501.15C1339.2 501.15 1357.05 488.2 1360.4 469Z" />
+              <path d="M1387 416.3H1399.35L1412.45 492.6L1450.1 416.3H1463.55L1478.95 492.6L1513.5 416.3H1527.25L1482.9 510.05H1469.3L1454.25 433.5L1415.95 510.05H1402.55Z" />
+            </g>
+          </g>
+        </svg>
+      </a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="#demo">演练</a>
+        <a href="#architecture">架构</a>
+        <a href="#guardrails">底线</a>
+      </nav>
+      <a class="nav-cta" href="https://gh-proxy.com/https://github.com/Ludus-AdventureX/Ludus-AdventureX.github.io/releases/download/v0.1.0-beta/Ludus-for-law-Setup-0.1.0-win-x64.exe" download>下载 Beta</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Chapter 1: Hero + Base44-Style Choreographed Live UI Demo -->
+    <section class="hero" id="demo">
+      <svg class="hero-watermark" viewBox="-96 -108 192 216" width="520" height="520" fill="none" stroke="currentColor" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M0 98.5Q-3 98.5 -7 96.3L-81 55.2Q-88 51.3 -88 43.5V-43.5Q-88 -51.3 -81 -55.2L-7 -96.3Q-3 -98.5 0 -98.5" />
+        <path d="M0 98.5Q-3 98.5 -7 96.3L-81 55.2Q-88 51.3 -88 43.5V-43.5Q-88 -51.3 -81 -55.2L-7 -96.3Q-3 -98.5 0 -98.5" transform="scale(-1 1)" />
+        <path d="M0 98.5V0" /><path d="M0 0L-86.7 -49.1" /><path d="M0 0L-86.7 -49.1" transform="scale(-1 1)" /><path d="M-44 -75.75L44 -25.1" />
+      </svg>
+
+      <div class="container">
+        <div class="hero-head">
+          <span class="eyebrow"><span class="eyebrow-dot"></span>LOCAL-FIRST LEGAL WORKBENCH · BETA</span>
+          <h1 class="hero-title">
+            案卷留在本机。<br />
+            <span class="soft">复杂交给蜂群。</span>
+          </h1>
+          <p class="hero-sub">
+            为执业律师打造的本地 AI 办案工作台。<br />原件只读，法条必查，直接交付可提交的法律文书。
+          </p>
+          <div class="hero-actions">
+            <a class="btn-primary" href="https://gh-proxy.com/https://github.com/Ludus-AdventureX/Ludus-AdventureX.github.io/releases/download/v0.1.0-beta/Ludus-for-law-Setup-0.1.0-win-x64.exe" download>
+              Windows 安装向导 <span aria-hidden="true">↓</span>
+            </a>
+            <a class="btn-ghost" style="border:1px solid var(--line);background:var(--surface)" href="https://gh-proxy.com/https://github.com/Ludus-AdventureX/Ludus-AdventureX.github.io/releases/download/v0.1.0-beta/Ludus-for-law-0.1.0-mac-arm64.zip" download>
+              macOS (M 系列) <span aria-hidden="true">↓</span>
+            </a>
+            <a href="#architecture" class="btn-ghost">查看架构 <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+
+        <!-- Choreographed Base44-style Live Demo -->
+        <div class="demo-shell">
+          <div class="scene-tabs" role="tablist" aria-label="交互演练步骤">
+            <button type="button" class="scene-tab active" data-scene="0"><span class="num">01</span>拖入与指令<span class="progress-bar"></span></button>
+            <button type="button" class="scene-tab" data-scene="1"><span class="num">02</span>/Swarm 并行与折叠<span class="progress-bar"></span></button>
+            <button type="button" class="scene-tab" data-scene="2"><span class="num">03</span>精算与红线改稿<span class="progress-bar"></span></button>
+            <button type="button" class="scene-tab" data-scene="3"><span class="num">04</span>一句话配置<span class="progress-bar"></span></button>
+          </div>
+
+          <div class="app-stage" id="app-stage">
+            <div class="app-bar">
+              <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+              <div class="bar-title">
+                <span>设备采购尾款纠纷</span>
+                <span>·</span>
+                <strong id="stage-status">Sources/ 原件只读已锁定</strong>
+              </div>
+              <span class="bar-badge">LOCAL</span>
+            </div>
+
+            <div class="app-grid">
+              <aside class="app-side" aria-label="案卷文件">
+                <div>
+                  <div class="side-kicker">Sources · 只读</div>
+                  <div class="side-list">
+                    <div class="side-row hi" id="side-contract"><span>采购合同.docx</span><span class="tag">原件</span></div>
+                    <div class="side-row"><span>收款表.xlsx</span><span class="tag">原件</span></div>
+                    <div class="side-row"><span>解除通知_扫描.png</span><span class="tag">OCR</span></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="side-kicker">Artifacts · 交付</div>
+                  <div class="side-list">
+                    <div class="side-row" id="side-redline"><span>采购合同_红线.docx</span><span class="tag ok">9 修订</span></div>
+                    <div class="side-row"><span>货款对账表.xlsx</span><span class="tag ok">精算</span></div>
+                    <div class="side-row"><span>证据合册.pdf</span><span class="tag ok">带页码</span></div>
+                  </div>
+                </div>
+              </aside>
+
+              <div class="stage-canvas">
+                <!-- Scene 0: Drag file & compose tokens -->
+                <div class="scene-layer active" data-layer="0">
+                  <div class="s1-center">
+                    <div class="s1-headline">把案卷拖进来，像吩咐助理一样开口。</div>
+                    <div class="composer-live" id="s1-composer">
+                      <div class="composer-line">
+                        <span class="chip chip-red" id="s1-chip-swarm">/Swarm</span>
+                        <span class="chip chip-gray" id="s1-chip-file">@采购合同.docx</span>
+                        <span class="chip chip-purple" id="s1-chip-wf">#合同审查与红线</span>
+                        <span id="s1-typed" style="color:var(--ink)"></span>
+                      </div>
+                      <div class="composer-foot">
+                        <span>@ 引用原件 · / 650+ 法律技能 · # 标准流程</span>
+                        <span class="send-btn" id="s1-send" aria-hidden="true">↑</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div style="font-size:12px;color:var(--ink-3);text-align:center">
+                    启动 /Swarm 前会先弹窗确认立场与 Token 预算，不擅自盲干。
+                  </div>
+                </div>
+
+                <!-- Scene 1: /Swarm Parallel & Clean Auto-Fold -->
+                <div class="scene-layer" data-layer="1">
+                  <div>
+                    <div class="swarm-stack">
+                      <div class="fold-bar">
+                        <span class="fold-dot"></span>
+                        <span id="s2-fold-label">正在并行核查 4 项专项任务…</span>
+                      </div>
+                      <div class="swarm-rows" id="s2-rows">
+                        <div class="sp-card"><span class="sp-left"><i class="sp-dot"></i>审阅核证 · 条款冲突</span><span class="sp-status" id="s2-sp1">进行中</span></div>
+                        <div class="sp-card"><span class="sp-left"><i class="sp-dot"></i>法条类案 · 隐私隔离</span><span class="sp-status" id="s2-sp2">进行中</span></div>
+                        <div class="sp-card"><span class="sp-left"><i class="sp-dot"></i>定量核算 · 流水去重</span><span class="sp-status" id="s2-sp3">进行中</span></div>
+                        <div class="sp-card"><span class="sp-left"><i class="sp-dot"></i>对方抗辩 · 模拟法官</span><span class="sp-status" id="s2-sp4">进行中</span></div>
+                      </div>
+                    </div>
+
+                    <div class="clean-conclusion" id="s2-conclusion">
+                      <strong>核心结论</strong>：未付货款本金 <strong>200,000.00 元</strong>
+                      <span class="cite">采购合同.docx · 第4条</span>
+                      <span class="cite">收款表.xlsx · R7</span>。口头宣称的质量扣款无书面凭证，未自动扣减；《民法典合同编通则解释》第 65 条 30% 为酌减基准而非固定上限。
+                    </div>
+                  </div>
+                  <div style="font-size:12px;color:var(--ink-3)">
+                    回复完成后过程卡片与播报自动折叠，正文清爽直达结论。
+                  </div>
+                </div>
+
+                <!-- Scene 2: Live Calculator + Word Redline -->
+                <div class="scene-layer" data-layer="2">
+                  <div class="s3-grid">
+                    <div class="calc-card">
+                      <div class="calc-head">
+                        <span style="font-size:13px;font-weight:500">诉请金额实时试算（Decimal 精算）</span>
+                        <div class="seg">
+                          <button type="button" class="active" data-s3-mode="contract">合同日万五</button>
+                          <button type="button" data-s3-mode="lpr" id="s3-lpr-btn">LPR 1.3× 基准</button>
+                        </div>
+                      </div>
+                      <div class="metrics">
+                        <div class="metric"><div class="lbl">未付本金</div><div class="val">¥200,000</div></div>
+                        <div class="metric"><div class="lbl" id="s3-plbl">逾期违约金（165日）</div><div class="val green" id="s3-pval">¥16,500</div></div>
+                        <div class="metric"><div class="lbl">一审受理费</div><div class="val" id="s3-fval">¥4,548</div></div>
+                      </div>
+                    </div>
+
+                    <div class="redline-card">
+                      <div>第八条 违约责任：逾期付款违约金按 <span class="rl-del">日万分之五计算且不得调减</span> <span class="rl-ins">同期一年期 LPR 的 1.5 倍计算</span>。</div>
+                      <div class="rl-comment">批注（已保留 Word 修订痕迹）：依据《民法典》第 585 条与合同编通则解释第 65 条，“不得调减”条款存在无效风险，修订为可预期裁量口径。</div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Scene 3: Natural Language Config -->
+                <div class="scene-layer" data-layer="3">
+                  <div class="s4-wrap">
+                    <div class="s4-user">
+                      帮我把企查查接上：https://mcp.qcc.com/basic/stream，密钥是 sk-qcc-••••，再把刚才审合同的步骤脱敏存成我的专属技能。
+                    </div>
+                    <div class="s4-reply" id="s4-reply">
+                      <div><strong>✓ 已完成两项配置（无需手动翻菜单）</strong></div>
+                      <div>1. 企查查接口已测试连通，密钥加密存入本机主进程凭据库，对话绝不回显明文。</div>
+                      <div>2. 已自动剥离当事人、金额与案号，沉淀个人技能「采购合同尾款审查」，下次同类案件直接调用。</div>
+                    </div>
+                  </div>
+                  <div style="font-size:12px;color:var(--ink-3)">
+                    不懂技术也没关系——任何设置、技能或按钮位置，直接开口问就行。
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Floating Drag Ghost -->
+            <div class="drag-ghost" id="drag-ghost">
+              <span>📄</span><span>采购合同.docx</span>
+            </div>
+
+            <!-- Smooth Choreographed Pointer Cursor -->
+            <div class="demo-cursor" id="demo-cursor" aria-hidden="true">
+              <div class="cursor-ripple" id="cursor-ripple"></div>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="#171715" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round">
+                <path d="M5 3l14 9-6.5 1.8L9 20z" />
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 2: Minimalist Signal-Flow Architecture Diagram -->
+    <section class="arch-section" id="architecture">
+      <div class="container">
+        <div class="center">
+          <span class="eyebrow">DETERMINISTIC LEGAL ARCHITECTURE</span>
+          <h2 class="section-title">不是聊天框。<br />是可审计的办案内核。</h2>
+          <p class="section-sub">事实真值、确定性工具与人类签字门禁分层解耦，每一步都可复核、可溯源。</p>
+        </div>
+
+        <div class="arch-canvas">
+          <!-- Top: Lawyer Decision Desk -->
+          <div class="arch-top">
+            <div class="arch-band">律师工作台 · HUMAN SIGNOFF REQUIRED</div>
+            <div class="arch-top-body">
+              <div class="arch-brief">
+                <strong style="color:var(--ink);font-size:13px">案件研判与交付件</strong>
+                <span>起诉状 · 红线改稿 · 证据合册</span>
+                <span class="arch-signoff-btn">律师审阅并签字</span>
+              </div>
+              <div class="arch-judge-box">
+                <b>AI 建议 · 非最终决定</b>
+                <span>HUMAN SIGNOFF REQUIRED</span>
+                <div style="margin-top:6px;display:flex;align-items:center;gap:6px;color:var(--forest);font-size:11px">
+                  <span style="width:6px;height:6px;border-radius:50%;background:#10B981;display:inline-block"></span>
+                  法条与金额已回溯原文
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Center Animated Signal Bus + Obsidian Core Pill -->
+          <div class="arch-bus-wrap">
+            <svg class="arch-bus-svg" viewBox="0 0 920 176" preserveAspectRatio="none" aria-hidden="true">
+              <!-- Top vertical bundle -->
+              <path class="bus-base" d="M448 0 V88 M460 0 V88 M472 0 V88" />
+              <path class="bus-pulse" d="M448 88 V0 M460 88 V0 M472 88 V0" />
+              <!-- Left curved bundle -->
+              <path class="bus-base" d="M220 176 C220 120, 444 136, 448 88" />
+              <path class="bus-base" d="M240 176 C240 126, 456 142, 460 88" />
+              <path class="bus-pulse" d="M220 176 C220 120, 444 136, 448 88" />
+              <path class="bus-pulse delay" d="M240 176 C240 126, 456 142, 460 88" />
+              <!-- Right curved bundle -->
+              <path class="bus-base" d="M700 176 C700 120, 476 136, 472 88" />
+              <path class="bus-base" d="M680 176 C680 126, 464 142, 460 88" />
+              <path class="bus-pulse" d="M700 176 C700 120, 476 136, 472 88" />
+              <path class="bus-pulse delay" d="M680 176 C680 126, 464 142, 460 88" />
+            </svg>
+
+            <div class="arch-core-pill">
+              <svg viewBox="-96 -108 192 216" width="28" height="28" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M0 98.5Q-3 98.5 -7 96.3L-81 55.2Q-88 51.3 -88 43.5V-43.5Q-88 -51.3 -81 -55.2L-7 -96.3Q-3 -98.5 0 -98.5" />
+                <path d="M0 98.5Q-3 98.5 -7 96.3L-81 55.2Q-88 51.3 -88 43.5V-43.5Q-88 -51.3 -81 -55.2L-7 -96.3Q-3 -98.5 0 -98.5" transform="scale(-1 1)" />
+                <path d="M0 98.5V0" /><path d="M0 0L-86.7 -49.1" /><path d="M0 0L-86.7 -49.1" transform="scale(-1 1)" /><path d="M-44 -75.75L44 -25.1" />
+              </svg>
+              <div>
+                <div class="arch-core-title">LUDUS LEGAL HARNESS</div>
+                <div class="arch-core-sub">Deterministic Legal Architecture Core</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Two Pillars -->
+          <div class="arch-bottom">
+            <div class="arch-pillar">
+              <div class="arch-band">案卷与事实真值 · EVIDENCE &amp; CONTEXT</div>
+              <div class="pillar-grid">
+                <button type="button" class="pillar-cell active" data-arch-note="Sources/ 原件物理只读，任何修订与衍生稿独立落盘 Artifacts/。">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+                  <span>原件只读</span>
+                </button>
+                <button type="button" class="pillar-cell" data-arch-note="支持 Word / Excel / PDF / 扫描图 OCR，按文件哈希自动缓存。">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/></svg>
+                  <span>扫描 OCR</span>
+                </button>
+                <button type="button" class="pillar-cell" data-arch-note="唯一事实账本记录每条事实出处与版本号，主控单点写入防漂移。">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M10.5 7.2 6.5 16.8M13.5 7.2l4 9.6M7.5 19h9"/></svg>
+                  <span>事实账本</span>
+                </button>
+                <button type="button" class="pillar-cell" data-arch-note="一案一区隔离，跨案个人资料库硬拦截单案目录，密钥仅存本机加密库。">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+                  <span>权限红线</span>
+                </button>
+                <button type="button" class="pillar-cell" data-arch-note="发现跨文档金额或日期冲突时弹出阻塞确认卡，交由律师定口径。">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg>
+                  <span>冲突确认</span>
+                </button>
+                <button type="button" class="pillar-cell" data-arch-note="如实披露缺页、模糊扫描件与未查证条款，绝不把推测伪装成已核实。">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 2-2.5 2-2.5 4M12 17h.01"/></svg>
+                  <span>未覆盖披露</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="arch-pillar">
+              <div class="arch-band">专员与确定性工具 · INTELLIGENCE &amp; METHODS</div>
+              <div class="pillar-grid">
+                <button type="button" class="pillar-cell" data-arch-note="内置离线现行法条库，法条先查后引并核对施行日期，严禁凭记忆猜测。">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                  <span>法条核验</span>
+                </button>
+                <button type="button" class="pillar-cell" data-arch-note="违约金、分段 LPR、3 倍社平经济补偿与诉讼费全部走 Decimal 确定性精算。">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 19h16M7 16v-5M12 16V8M17 16v-9"/></svg>
+                  <span>精算对账</span>
+                </button>
+                <button type="button" class="pillar-cell" data-arch-note="保留原文档排版生成 Word 修订痕迹与批注，或一键合成带页码证据 PDF。">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                  <span>红线交付</span>
+                </button>
+                <button type="button" class="pillar-cell" data-arch-note="输入 /Swarm 释放 8 位正交法律专员并行核查，法条专员物理隔离案卷。">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="2.5"/><path d="M12 4v5.5M12 14.5V20M4 12h5.5M14.5 12H20"/></svg>
+                  <span>8 专员蜂群</span>
+                </button>
+                <button type="button" class="pillar-cell" data-arch-note="对方律师抗辩专员与模拟法官并行压测，提前锁定胜负手与调解底线。">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 17 10 11l4 4 6-7"/><path d="M15 8h5v5"/></svg>
+                  <span>对抗压测</span>
+                </button>
+                <button type="button" class="pillar-cell" data-arch-note="内置 58 种 Mermaid v13 离线彩色图表与实时交互试算器，口径与正文一致。">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9Z"/><path d="M12 12 4 7.5M12 12l8-4.5M12 12v9"/></svg>
+                  <span>离线试算</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="arch-caption" id="arch-caption">Sources/ 原件物理只读，任何修订与衍生稿独立落盘 Artifacts/。</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 3: Obsidian Privacy Guardrails -->
+    <section class="obsidian" id="guardrails">
+      <svg class="obsidian-mark" viewBox="-96 -108 192 216" width="520" height="520" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M0 98.5Q-3 98.5 -7 96.3L-81 55.2Q-88 51.3 -88 43.5V-43.5Q-88 -51.3 -81 -55.2L-7 -96.3Q-3 -98.5 0 -98.5" />
+        <path d="M0 98.5Q-3 98.5 -7 96.3L-81 55.2Q-88 51.3 -88 43.5V-43.5Q-88 -51.3 -81 -55.2L-7 -96.3Q-3 -98.5 0 -98.5" transform="scale(-1 1)" />
+        <path d="M0 98.5V0" /><path d="M0 0L-86.7 -49.1" /><path d="M0 0L-86.7 -49.1" transform="scale(-1 1)" /><path d="M-44 -75.75L44 -25.1" />
+      </svg>
+
+      <div class="container">
+        <div style="max-width:640px">
+          <span class="eyebrow">HARD GUARDRAILS</span>
+          <h2 class="section-title">底线由代码守住，<br />不靠口头自律。</h2>
+        </div>
+
+        <div class="spec-list">
+          <div class="spec-row">
+            <span class="spec-num">01</span>
+            <div class="spec-name">一案一区</div>
+            <p class="spec-desc">每个案件物理独立存放。跨案资料库硬拦截单案目录，杜绝串案。</p>
+          </div>
+          <div class="spec-row">
+            <span class="spec-num">02</span>
+            <div class="spec-name">原件只读</div>
+            <p class="spec-desc">Sources/ 永不覆写；修订稿、对账表与证据合册独立输出至 Artifacts/。</p>
+          </div>
+          <div class="spec-row">
+            <span class="spec-num">03</span>
+            <div class="spec-name">查法隔离</div>
+            <p class="spec-desc">联网法条专员在权限层物理无权读取案卷与事实账本，仅接收脱敏问题。</p>
+          </div>
+          <div class="spec-row">
+            <span class="spec-num">04</span>
+            <div class="spec-name">密钥本机</div>
+            <p class="spec-desc">支持所内自建模型或自有 API；密钥仅存本机主进程加密库，跨源不发送、对话不回显。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 4: Minimalist Closing -->
+    <section class="closing">
+      <div class="container">
+        <svg class="closing-mark" viewBox="-96 -108 192 216" width="42" height="42" fill="none" stroke="currentColor" stroke-width="9.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M0 98.5Q-3 98.5 -7 96.3L-81 55.2Q-88 51.3 -88 43.5V-43.5Q-88 -51.3 -81 -55.2L-7 -96.3Q-3 -98.5 0 -98.5" />
+          <path d="M0 98.5Q-3 98.5 -7 96.3L-81 55.2Q-88 51.3 -88 43.5V-43.5Q-88 -51.3 -81 -55.2L-7 -96.3Q-3 -98.5 0 -98.5" transform="scale(-1 1)" />
+          <path d="M0 98.5V0" /><path d="M0 0L-86.7 -49.1" /><path d="M0 0L-86.7 -49.1" transform="scale(-1 1)" /><path d="M-44 -75.75L44 -25.1" />
+        </svg>
+        <h2 class="section-title">少翻菜单，多办好案。</h2>
+        <div class="hero-actions" style="margin-top:28px">
+          <a class="btn-primary" href="https://gh-proxy.com/https://github.com/Ludus-AdventureX/Ludus-AdventureX.github.io/releases/download/v0.1.0-beta/Ludus-for-law-Setup-0.1.0-win-x64.exe" download>
+            Windows x64（国内加速 · 421 MB） <span aria-hidden="true">↓</span>
+          </a>
+          <a class="btn-ghost" style="border:1px solid var(--line);background:var(--surface)" href="https://gh-proxy.com/https://github.com/Ludus-AdventureX/Ludus-AdventureX.github.io/releases/download/v0.1.0-beta/Ludus-for-law-0.1.0-mac-arm64.zip" download>
+            macOS Apple Silicon（505 MB） <span aria-hidden="true">↓</span>
+          </a>
+        </div>
+        <div class="platforms">
+          零环境依赖 · 内置 OpenCode、Python/OCR、法条库与技能包 ·
+          <a href="https://hk.gh-proxy.com/https://github.com/Ludus-AdventureX/Ludus-AdventureX.github.io/releases/download/v0.1.0-beta/Ludus-for-law-Setup-0.1.0-win-x64.exe" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px">Win 备用加速</a> ·
+          <a href="https://hk.gh-proxy.com/https://github.com/Ludus-AdventureX/Ludus-AdventureX.github.io/releases/download/v0.1.0-beta/Ludus-for-law-0.1.0-mac-arm64.zip" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px">Mac 备用加速</a> ·
+          <a href="https://github.com/Ludus-AdventureX/Ludus-AdventureX.github.io/releases/tag/v0.1.0-beta" target="_blank" rel="noopener noreferrer" style="color:var(--ink-2);text-decoration:underline;text-underline-offset:3px">GitHub 原链</a>
+        </div>
+        <p class="beta-note">
+          当前处于 Beta 测试阶段。macOS 未签名包首次打开如遇拦截，执行 <code>xattr -cr "/Applications/Ludus for law.app"</code> 即可放行。<br />
+          AI 是执业杠杆而非最终签字人，正式提交法院、客户或外发签约前请务必人工核查全部法条、事实与金额。
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>Ludus for law · <a href="https://bonjour.bio/zmjjkk" target="_blank" rel="noopener noreferrer" style="color:var(--ink)">Wang Mianhao</a> &amp; Cai Wentao</div>
+      <div class="footer-links">
+        <span>Powered by OpenCode</span>
+        <a href="https://github.com/Ludus-AdventureX/Ludus-AdventureX.github.io/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Download Modal -->
+  <div class="modal-backdrop" id="download-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal">
+      <svg width="34" height="34" viewBox="-96 -108 192 216" fill="none" stroke="currentColor" stroke-width="9.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M0 98.5Q-3 98.5 -7 96.3L-81 55.2Q-88 51.3 -88 43.5V-43.5Q-88 -51.3 -81 -55.2L-7 -96.3Q-3 -98.5 0 -98.5" />
+        <path d="M0 98.5Q-3 98.5 -7 96.3L-81 55.2Q-88 51.3 -88 43.5V-43.5Q-88 -51.3 -81 -55.2L-7 -96.3Q-3 -98.5 0 -98.5" transform="scale(-1 1)" />
+        <path d="M0 98.5V0" /><path d="M0 0L-86.7 -49.1" /><path d="M0 0L-86.7 -49.1" transform="scale(-1 1)" /><path d="M-44 -75.75L44 -25.1" />
+      </svg>
+      <h3 id="modal-title">获取 Ludus for law Beta</h3>
+      <p>提供定制化 Windows 中文安装向导（内置离线法条库与技能包），亦支持 macOS 与 Linux 桌面端。</p>
+      <div class="modal-btns">
+        <a class="btn-primary" href="https://gh-proxy.com/https://github.com/Ludus-AdventureX/Ludus-AdventureX.github.io/releases/download/v0.1.0-beta/Ludus-for-law-Setup-0.1.0-win-x64.exe" download>
+          直接下载 Windows 安装向导（国内加速） ↓
+        </a>
+        <button type="button" class="btn-ghost" data-close-download>返回</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const tabs = Array.from(document.querySelectorAll('.scene-tab'));
+      const layers = Array.from(document.querySelectorAll('.scene-layer'));
+      const cursor = document.getElementById('demo-cursor');
+      const ripple = document.getElementById('cursor-ripple');
+      const ghost = document.getElementById('drag-ghost');
+      const statusEl = document.getElementById('stage-status');
+
+      let currentScene = 0;
+      let timers = [];
+      let autoCycleTimer = null;
+      const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      const clearTimers = () => {
+        timers.forEach((t) => clearTimeout(t));
+        timers = [];
+      };
+
+      const later = (ms, fn) => {
+        const id = setTimeout(fn, ms);
+        timers.push(id);
+        return id;
+      };
+
+      const moveCursor = (x, y) => {
+        if (!cursor) return;
+        cursor.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+      };
+
+      const clickPulse = () => {
+        if (!ripple) return;
+        ripple.classList.remove('pop');
+        void ripple.offsetWidth;
+        ripple.classList.add('pop');
+      };
+
+      const resetScenes = () => {
+        // Scene 0
+        document.getElementById('s1-composer').classList.remove('drag-ring');
+        ['s1-chip-swarm', 's1-chip-file', 's1-chip-wf'].forEach((id) =>
+          document.getElementById(id).classList.remove('show')
+        );
+        document.getElementById('s1-typed').textContent = '';
+        document.getElementById('s1-send').classList.remove('pressed');
+        ghost.style.opacity = '0';
+        ghost.style.transform = 'translate3d(0px, 0px, 0) scale(0.95)';
+        // Scene 1
+        document.getElementById('s2-fold-label').textContent = '正在并行核查 4 项专项任务…';
+        document.getElementById('s2-rows').classList.remove('folded');
+        ['s2-sp1', 's2-sp2', 's2-sp3', 's2-sp4'].forEach((id) => {
+          document.getElementById(id).textContent = '进行中';
+        });
+        document.getElementById('s2-conclusion').classList.remove('show');
+        // Scene 2
+        setCalcMode('contract');
+        // Scene 3
+        document.getElementById('s4-reply').classList.remove('show');
+      };
+
+      const setCalcMode = (mode) => {
+        document.querySelectorAll('[data-s3-mode]').forEach((b) =>
+          b.classList.toggle('active', b.getAttribute('data-s3-mode') === mode)
+        );
+        if (mode === 'lpr') {
+          document.getElementById('s3-plbl').textContent = 'LPR 1.3× 基准（3.90%年化）';
+          document.getElementById('s3-pval').textContent = '¥3,526';
+          document.getElementById('s3-fval').textContent = '¥4,353';
+        } else {
+          document.getElementById('s3-plbl').textContent = '逾期违约金（165日）';
+          document.getElementById('s3-pval').textContent = '¥16,500';
+          document.getElementById('s3-fval').textContent = '¥4,548';
+        }
+      };
+
+      document.querySelectorAll('[data-s3-mode]').forEach((btn) => {
+        btn.addEventListener('click', () => setCalcMode(btn.getAttribute('data-s3-mode')));
+      });
+
+      const playScene = (idx) => {
+        clearTimers();
+        if (autoCycleTimer) clearTimeout(autoCycleTimer);
+        currentScene = idx;
+        resetScenes();
+
+        tabs.forEach((t, i) => {
+          t.classList.remove('active');
+          if (i === idx) {
+            void t.offsetWidth;
+            t.classList.add('active');
+          }
+        });
+        layers.forEach((l, i) => l.classList.toggle('active', i === idx));
+
+        if (idx === 0) {
+          statusEl.textContent = 'Sources/ 原件只读已锁定';
+          moveCursor(92, 102);
+          later(250, () => {
+            clickPulse();
+            ghost.style.opacity = '1';
+            document.getElementById('s1-composer').classList.add('drag-ring');
+            moveCursor(440, 260);
+            ghost.style.transform = 'translate3d(380px, 165px, 0) scale(1)';
+          });
+          later(1150, () => {
+            ghost.style.opacity = '0';
+            document.getElementById('s1-composer').classList.remove('drag-ring');
+            document.getElementById('s1-chip-file').classList.add('show');
+          });
+          later(1550, () => {
+            document.getElementById('s1-chip-swarm').classList.add('show');
+            document.getElementById('s1-chip-wf').classList.add('show');
+            document.getElementById('s1-typed').textContent = '核对尾款违约金并出红线改稿';
+          });
+          later(2700, () => {
+            moveCursor(872, 314);
+          });
+          later(3550, () => {
+            clickPulse();
+            document.getElementById('s1-send').classList.add('pressed');
+          });
+        } else if (idx === 1) {
+          statusEl.textContent = '/Swarm · 4 位专员并行核查';
+          moveCursor(380, 145);
+          later(700, () => { document.getElementById('s2-sp1').textContent = '已完成'; });
+          later(1150, () => { document.getElementById('s2-sp2').textContent = '已完成'; });
+          later(1550, () => { document.getElementById('s2-sp3').textContent = '已完成'; });
+          later(1950, () => {
+            document.getElementById('s2-sp4').textContent = '已完成';
+            document.getElementById('s2-fold-label').textContent = '协同集群 · 4 位专员已完成 · 12 步（已自动折叠）';
+            document.getElementById('s2-rows').classList.add('folded');
+            document.getElementById('s2-conclusion').classList.add('show');
+            moveCursor(560, 325);
+          });
+        } else if (idx === 2) {
+          statusEl.textContent = 'Decimal 精算 · Word 修订留痕';
+          moveCursor(520, 220);
+          later(1100, () => { moveCursor(810, 126); });
+          later(1950, () => {
+            clickPulse();
+            setCalcMode('lpr');
+          });
+          later(3100, () => { moveCursor(520, 345); });
+        } else if (idx === 3) {
+          statusEl.textContent = '自然语言配置 · 凭据本机加密';
+          moveCursor(660, 195);
+          later(900, () => {
+            document.getElementById('s4-reply').classList.add('show');
+            moveCursor(420, 310);
+          });
+        }
+
+        if (!reducedMotion) {
+          autoCycleTimer = setTimeout(() => playScene((idx + 1) % 4), 5200);
+        }
+      };
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => playScene(Number(tab.getAttribute('data-scene'))));
+      });
+
+      playScene(0);
+
+      // Architecture interactive pillar caption
+      const archCaption = document.getElementById('arch-caption');
+      const pillarCells = Array.from(document.querySelectorAll('.pillar-cell'));
+      pillarCells.forEach((cell) => {
+        const activate = () => {
+          pillarCells.forEach((c) => c.classList.remove('active'));
+          cell.classList.add('active');
+          archCaption.textContent = cell.getAttribute('data-arch-note') || '';
+        };
+        cell.addEventListener('mouseenter', activate);
+        cell.addEventListener('click', activate);
+      });
+
+      // Modal
+      const modal = document.getElementById('download-modal');
+      document.querySelectorAll('[data-open-download]').forEach((el) =>
+        el.addEventListener('click', () => modal.classList.add('open'))
+      );
+      document.querySelectorAll('[data-close-download]').forEach((el) =>
+        el.addEventListener('click', () => modal.classList.remove('open'))
+      );
+      modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
+      window.addEventListener('keydown', (e) => { if (e.key === 'Escape') modal.classList.remove('open'); });
+    })();
+  </script>
+</body>
+</html>
