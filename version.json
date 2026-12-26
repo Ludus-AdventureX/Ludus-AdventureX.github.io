@@ -1,17 +1,17 @@
 {
-  "version": "0.2.2",
+  "version": "0.2.3",
   "releasedAt": "2026-12-26",
-  "headline": "Ludus for law v0.2.2 外部 MCP 容错与降级升级",
+  "headline": "Ludus for law v0.2.3 体验与文件拖拽升级",
   "highlights": [
-    "外部 MCP 容错与自动降级全类修复：识别商业 MCP 在 isError:false 下伪装的未开通/积分不足/封装失败/仅元信息链接占位响应，立即触发本地离线法条库与公开检索降级，不再全量失败",
-    "MCP 协议握手与并发路由升级：补齐 tools/call 前 notifications/initialized 握手与过期会话自动重建，支持多行 SSE 与请求 ID 精准匹配；多工具连接器按意图评分截断并自动熔断，主对话与子助手 0ms 快速降级",
-    "错误分类与隐私守卫一致性修复：外部连接器 402/积分不足准确归类为连接器授权异常，不再误报大模型余额不足；失败检索不再误写入引证台账；法条类案专员允许读取自身公开网页检索缓存并保持 read/grep 隔离一致"
+    "全窗口文件拖拽导入修复：适配 Electron 35 文件路径接口并拦截意外文件跳转，对话区、输入框、工作区文件页、右侧文件树与引导样稿区均可直接拖入材料",
+    "思考过程默认折叠与单行滚动预览：模型深度思考时版面锁定不跳动，折叠态在单行内平滑横向滚动预览思考内容，并可在「设置 → 工作区」切换默认展开",
+    "内测激活引导：首次使用新增本地 TestFlight 激活码验证页（位于开屏动画之前，已引导老用户自动放行）"
   ],
   "downloads": {
     "win32": {
-      "url": "https://gh-proxy.com/https://github.com/Ludus-AdventureX/Ludus-AdventureX.github.io/releases/download/v0.2.2/Ludus-for-law-Setup-0.2.2-win-x64.exe",
-      "backupUrl": "https://hk.gh-proxy.com/https://github.com/Ludus-AdventureX/Ludus-AdventureX.github.io/releases/download/v0.2.2/Ludus-for-law-Setup-0.2.2-win-x64.exe",
-      "rawUrl": "https://github.com/Ludus-AdventureX/Ludus-AdventureX.github.io/releases/download/v0.2.2/Ludus-for-law-Setup-0.2.2-win-x64.exe",
+      "url": "https://gh-proxy.com/https://github.com/Ludus-AdventureX/Ludus-AdventureX.github.io/releases/download/v0.2.3/Ludus-for-law-Setup-0.2.3-win-x64.exe",
+      "backupUrl": "https://hk.gh-proxy.com/https://github.com/Ludus-AdventureX/Ludus-AdventureX.github.io/releases/download/v0.2.3/Ludus-for-law-Setup-0.2.3-win-x64.exe",
+      "rawUrl": "https://github.com/Ludus-AdventureX/Ludus-AdventureX.github.io/releases/download/v0.2.3/Ludus-for-law-Setup-0.2.3-win-x64.exe",
       "sizeMb": 421
     },
     "darwin-arm64": {
