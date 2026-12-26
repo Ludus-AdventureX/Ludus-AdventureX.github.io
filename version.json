@@ -15,10 +15,10 @@
       "sizeMb": 421
     },
     "darwin-arm64": {
-      "url": "https://gh-proxy.com/https://github.com/Ludus-AdventureX/Ludus-AdventureX.github.io/releases/download/v0.2.0/Ludus-for-law-0.2.0-mac-arm64.zip",
-      "backupUrl": "https://hk.gh-proxy.com/https://github.com/Ludus-AdventureX/Ludus-AdventureX.github.io/releases/download/v0.2.0/Ludus-for-law-0.2.0-mac-arm64.zip",
-      "rawUrl": "https://github.com/Ludus-AdventureX/Ludus-AdventureX.github.io/releases/download/v0.2.0/Ludus-for-law-0.2.0-mac-arm64.zip",
-      "sizeMb": 505
+      "url": "https://gh-proxy.com/https://github.com/Ludus-AdventureX/Ludus-AdventureX.github.io/releases/download/v0.2.3/Ludus-for-law-0.2.3-mac-arm64.dmg",
+      "backupUrl": "https://hk.gh-proxy.com/https://github.com/Ludus-AdventureX/Ludus-AdventureX.github.io/releases/download/v0.2.3/Ludus-for-law-0.2.3-mac-arm64.dmg",
+      "rawUrl": "https://github.com/Ludus-AdventureX/Ludus-AdventureX.github.io/releases/download/v0.2.3/Ludus-for-law-0.2.3-mac-arm64.dmg",
+      "sizeMb": 355
     }
   }
 }

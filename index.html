@@ -415,6 +415,145 @@
       box-shadow: var(--glass-float-shadow);
     }
 
+    /* macOS Pre-Download Untested Notice Modal */
+    .mac-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(15, 23, 42, 0.42);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+    }
+
+    .mac-modal-backdrop.open {
+      display: flex;
+    }
+
+    .mac-modal {
+      width: 100%;
+      max-width: 500px;
+      border-radius: 24px;
+      background: #fdfdfe;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.24);
+      padding: 28px 26px 24px;
+      color: var(--ink);
+    }
+
+    .mac-modal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .mac-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .mac-modal-close {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #667085;
+      transition: background 150ms ease, color 150ms ease;
+    }
+
+    .mac-modal-close:hover {
+      background: rgba(15, 23, 42, 0.06);
+      color: var(--ink);
+    }
+
+    .mac-modal h3 {
+      margin: 12px 0 8px;
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+    }
+
+    .mac-warn-box {
+      margin: 12px 0 14px;
+      padding: 13px 15px;
+      border-radius: 14px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #78350f;
+      font-size: 13.5px;
+      line-height: 1.6;
+    }
+
+    .mac-cmd-row {
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: #f2f4f7;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: #101828;
+    }
+
+    .mac-cmd-row code {
+      overflow-x: auto;
+      white-space: nowrap;
+      user-select: all;
+    }
+
+    .mac-copy-btn {
+      flex-shrink: 0;
+      padding: 4px 9px;
+      border-radius: 7px;
+      background: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.1);
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      color: #344054;
+    }
+
+    .mac-copy-btn:hover {
+      background: #f9fafb;
+    }
+
+    .mac-modal-actions {
+      margin-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .mac-modal-mirrors {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12.5px;
+      color: #667085;
+    }
+
+    .mac-modal-mirrors a {
+      border-bottom: 1px solid rgba(102, 112, 133, 0.3);
+    }
+
     @media (max-width: 640px) {
       .bench-card {
         padding: 30px 24px;
@@ -1301,6 +1440,145 @@
       color: var(--ink);
     }
 
+    /* macOS Pre-Download Untested Notice Modal */
+    .mac-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(15, 23, 42, 0.42);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+    }
+
+    .mac-modal-backdrop.open {
+      display: flex;
+    }
+
+    .mac-modal {
+      width: 100%;
+      max-width: 500px;
+      border-radius: 24px;
+      background: #fdfdfe;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.24);
+      padding: 28px 26px 24px;
+      color: var(--ink);
+    }
+
+    .mac-modal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .mac-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .mac-modal-close {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #667085;
+      transition: background 150ms ease, color 150ms ease;
+    }
+
+    .mac-modal-close:hover {
+      background: rgba(15, 23, 42, 0.06);
+      color: var(--ink);
+    }
+
+    .mac-modal h3 {
+      margin: 12px 0 8px;
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+    }
+
+    .mac-warn-box {
+      margin: 12px 0 14px;
+      padding: 13px 15px;
+      border-radius: 14px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #78350f;
+      font-size: 13.5px;
+      line-height: 1.6;
+    }
+
+    .mac-cmd-row {
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: #f2f4f7;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: #101828;
+    }
+
+    .mac-cmd-row code {
+      overflow-x: auto;
+      white-space: nowrap;
+      user-select: all;
+    }
+
+    .mac-copy-btn {
+      flex-shrink: 0;
+      padding: 4px 9px;
+      border-radius: 7px;
+      background: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.1);
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      color: #344054;
+    }
+
+    .mac-copy-btn:hover {
+      background: #f9fafb;
+    }
+
+    .mac-modal-actions {
+      margin-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .mac-modal-mirrors {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12.5px;
+      color: #667085;
+    }
+
+    .mac-modal-mirrors a {
+      border-bottom: 1px solid rgba(102, 112, 133, 0.3);
+    }
+
     @media (max-width: 640px) {
       .nav {
         top: 12px;
@@ -1353,7 +1631,7 @@
           </a>
         </div>
         <div class="hero-mirrors">
-          <a href="https://gh-proxy.com/https://github.com/Ludus-AdventureX/Ludus-AdventureX.github.io/releases/download/v0.2.0/Ludus-for-law-0.2.0-mac-arm64.zip" download>macOS Apple Silicon</a>
+          <a href="https://ludus-adventurex.github.io/mac" data-mac-download>macOS Apple Silicon（未测试预览）</a>
           <span>·</span>
           <a href="https://hk.gh-proxy.com/https://github.com/Ludus-AdventureX/Ludus-AdventureX.github.io/releases/download/v0.2.3/Ludus-for-law-Setup-0.2.3-win-x64.exe" download>香港加速</a>
           <span>·</span>
@@ -1799,8 +2077,8 @@
         <a class="btn-pill btn-dark" href="https://gh-proxy.com/https://github.com/Ludus-AdventureX/Ludus-AdventureX.github.io/releases/download/v0.2.3/Ludus-for-law-Setup-0.2.3-win-x64.exe" download>
           下载 Windows v0.2.3
         </a>
-        <a class="btn-pill liquid-glass-action" href="https://gh-proxy.com/https://github.com/Ludus-AdventureX/Ludus-AdventureX.github.io/releases/download/v0.2.0/Ludus-for-law-0.2.0-mac-arm64.zip" download>
-          下载 macOS
+        <a class="btn-pill liquid-glass-action" href="https://ludus-adventurex.github.io/mac" data-mac-download>
+          下载 macOS（实验版）
         </a>
       </div>
     </section>
@@ -1818,12 +2096,46 @@
       </div>
       <div class="footer-links">
         <a href="https://ludus-adventurex.github.io/dl">Windows 直链</a>
-        <a href="https://ludus-adventurex.github.io/mac">macOS 直链</a>
+        <a href="https://ludus-adventurex.github.io/mac" data-mac-download>macOS 直链（未测试）</a>
         <a href="https://github.com/Ludus-AdventureX/Ludus-AdventureX.github.io/releases" target="_blank" rel="noopener noreferrer">全部版本</a>
         <a href="https://bonjour.bio/zmjjkk" target="_blank" rel="noopener noreferrer">联系作者</a>
       </div>
     </div>
   </footer>
+
+  <!-- macOS Pre-Download Untested Notice Modal -->
+  <div class="mac-modal-backdrop" id="mac-download-modal" role="dialog" aria-modal="true" aria-labelledby="mac-modal-title">
+    <div class="mac-modal">
+      <div class="mac-modal-head">
+        <span class="mac-badge">实验性预览版 · 未经实机测试</span>
+        <button type="button" class="mac-modal-close" id="mac-modal-close" aria-label="关闭">✕</button>
+      </div>
+      <h3 id="mac-modal-title">下载前说明 · macOS v0.2.3</h3>
+      <div class="mac-warn-box">
+        <strong>注意：</strong>macOS（Apple Silicon M 系列）版本目前<strong>没有经过任何实机测试</strong>，运行中如遇到闪退、权限弹窗或功能 Bug，请直接反馈，我们会第一时间修复。
+      </div>
+      <div style="font-size:13px;color:#475467;line-height:1.6;">
+        将应用拖入「应用程序」后，如首次打开提示「已损坏」或「无法验证开发者」，请在终端执行以下命令后重新打开：
+      </div>
+      <div class="mac-cmd-row">
+        <code id="mac-xattr-cmd">xattr -cr "/Applications/Ludus for law.app"</code>
+        <button type="button" class="mac-copy-btn" id="mac-copy-cmd">复制</button>
+      </div>
+      <div class="mac-modal-actions">
+        <a class="btn-pill btn-dark" style="height:42px;padding:0 20px;font-size:13.5px;" href="https://gh-proxy.com/https://github.com/Ludus-AdventureX/Ludus-AdventureX.github.io/releases/download/v0.2.3/Ludus-for-law-0.2.3-mac-arm64.dmg" download>
+          我已了解，开始下载 (.dmg)
+        </a>
+        <a class="btn-pill" style="height:42px;padding:0 18px;font-size:13.5px;border:1px solid rgba(15,23,42,0.14);background:#fff;" href="https://bonjour.bio/zmjjkk" target="_blank" rel="noopener noreferrer">
+          反馈 Bug
+        </a>
+      </div>
+      <div class="mac-modal-mirrors">
+        <a href="https://hk.gh-proxy.com/https://github.com/Ludus-AdventureX/Ludus-AdventureX.github.io/releases/download/v0.2.3/Ludus-for-law-0.2.3-mac-arm64.dmg" download>香港加速线路</a>
+        <span>·</span>
+        <a href="https://github.com/Ludus-AdventureX/Ludus-AdventureX.github.io/releases/download/v0.2.3/Ludus-for-law-0.2.3-mac-arm64.dmg" download>GitHub 原链</a>
+      </div>
+    </div>
+  </div>
 
   <script>
     (function () {
@@ -2012,6 +2324,42 @@
             .join('');
         });
       });
+      // 5. macOS Pre-Download Untested Notice Modal
+      const macModal = document.getElementById('mac-download-modal');
+      const macCloseBtn = document.getElementById('mac-modal-close');
+      const macCopyBtn = document.getElementById('mac-copy-cmd');
+      const macCmdEl = document.getElementById('mac-xattr-cmd');
+      const openMacModal = (e) => {
+        if (!macModal) return;
+        e.preventDefault();
+        macModal.classList.add('open');
+      };
+      const closeMacModal = () => {
+        if (macModal) macModal.classList.remove('open');
+      };
+      document.querySelectorAll('[data-mac-download]').forEach((el) => {
+        el.addEventListener('click', openMacModal);
+      });
+      if (macCloseBtn) macCloseBtn.addEventListener('click', closeMacModal);
+      if (macModal) {
+        macModal.addEventListener('click', (e) => {
+          if (e.target === macModal) closeMacModal();
+        });
+      }
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeMacModal();
+      });
+      if (macCopyBtn && macCmdEl) {
+        macCopyBtn.addEventListener('click', () => {
+          const text = macCmdEl.textContent || '';
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(() => {
+              macCopyBtn.textContent = '已复制';
+              setTimeout(() => { macCopyBtn.textContent = '复制'; }, 1600);
+            }).catch(() => undefined);
+          }
+        });
+      }
     })();
   </script>
 </body>
