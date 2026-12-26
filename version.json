@@ -1,18 +1,18 @@
 {
-  "version": "0.2.0",
-  "releasedAt": "2026-12-25",
-  "headline": "Ludus for law v0.2.0 正式更新",
+  "version": "0.2.1",
+  "releasedAt": "2026-12-26",
+  "headline": "Ludus for law v0.2.1 正式更新",
   "highlights": [
-    "法条库升级：修正《公司法》等修订法规施行日期，默认过滤《合同法》等已废止旧法，拦截不存在条号与以法条充案例",
-    "精算与对账加固：对账原生支持 status(duplicate/unconfirmed/oral)；利率小数防呆提醒、支持起止日期计息与 3 倍社平告警",
-    "高频核心技能直调索引：内置核心技能目录免先搜，收紧路由防误匹配，补齐工商查询入口与 /swarm 命令",
-    "Windows 稳定性大幅提升：消除双重报错与原生退出弹窗、修复设置后瞬态不可用与技能库误报损坏"
+    "技能包与工作区安全升级：Windows 改用纯 Node UTF-8 流式解包修复 lawbox 中文乱码，单文件缺失不再拖垮整包；加固 Shell 钩子防绕过与工作区路径穿越拦截",
+    "MCP 与法条检索修复：修复配置保存中断对话；北大法宝无正文占位响应自动降级本地法条库，修正中文条号重复、已废止法规提示与网页抓取错误分类",
+    "文书工具链与精算升级：嵌入式 Python 完整支持 .docx/.xlsx 证据册与可选中文本层、全页「证据 N」页眉；支持强制 OCR、28pt 行距与隐藏表/合并单元格/修订审阅",
+    "引导与稳定性修复：持久化写入引入 fsync 与 Windows 锁重试；修复首次引导模型配置与 MCP 状态刷新，支持暂不支持工具调用的模型配置保存"
   ],
   "downloads": {
     "win32": {
-      "url": "https://gh-proxy.com/https://github.com/Ludus-AdventureX/Ludus-AdventureX.github.io/releases/download/v0.2.0/Ludus-for-law-Setup-0.2.0-win-x64.exe",
-      "backupUrl": "https://hk.gh-proxy.com/https://github.com/Ludus-AdventureX/Ludus-AdventureX.github.io/releases/download/v0.2.0/Ludus-for-law-Setup-0.2.0-win-x64.exe",
-      "rawUrl": "https://github.com/Ludus-AdventureX/Ludus-AdventureX.github.io/releases/download/v0.2.0/Ludus-for-law-Setup-0.2.0-win-x64.exe",
+      "url": "https://gh-proxy.com/https://github.com/Ludus-AdventureX/Ludus-AdventureX.github.io/releases/download/v0.2.1/Ludus-for-law-Setup-0.2.1-win-x64.exe",
+      "backupUrl": "https://hk.gh-proxy.com/https://github.com/Ludus-AdventureX/Ludus-AdventureX.github.io/releases/download/v0.2.1/Ludus-for-law-Setup-0.2.1-win-x64.exe",
+      "rawUrl": "https://github.com/Ludus-AdventureX/Ludus-AdventureX.github.io/releases/download/v0.2.1/Ludus-for-law-Setup-0.2.1-win-x64.exe",
       "sizeMb": 421
     },
     "darwin-arm64": {
