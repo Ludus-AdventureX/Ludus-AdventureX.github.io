@@ -1,11 +1,11 @@
 {
-  "version": "0.2.3",
+  "version": "0.2.4",
   "releasedAt": "2026-12-26",
-  "headline": "Ludus for law v0.2.3 体验与文件拖拽升级",
+  "headline": "Ludus for law v0.2.4 多提供商与订阅登录升级",
   "highlights": [
-    "全窗口文件拖拽导入修复：适配 Electron 35 文件路径接口并拦截意外文件跳转，对话区、输入框、工作区文件页、右侧文件树与引导样稿区均可直接拖入材料",
-    "思考过程默认折叠与单行滚动预览：模型深度思考时版面锁定不跳动，折叠态在单行内平滑横向滚动预览思考内容，并可在「设置 → 工作区」切换默认展开",
-    "内测激活引导：首次使用新增本地 TestFlight 激活码验证页（位于开屏动画之前，已引导老用户自动放行）"
+    "内置 Kimi Code OAuth 订阅登录（设备码授权 + 令牌自动刷新），并打通 OpenCode 全量原生订阅（ChatGPT / Codex、GitHub Copilot、SuperGrok、Claude Agent、OpenCode、Poe、LiteLLM 等）",
+    "无上限添加多个模型提供商，不覆盖原预设模型：原有主预设独立保留，支持同时接入多组 OAuth 订阅及 DeepSeek / 智谱 / MiniMax / 阿里百炼 / 火山方舟 / OpenRouter / Ollama 等接口",
+    "Onboard 引导第一步与「设置 → 模型连接」新增极简提供商管理卡片，对话左下角模型切换器支持按提供商分组一键切换"
   ],
   "downloads": {
     "win32": {
@@ -15,9 +15,9 @@
       "sizeMb": 421
     },
     "darwin-arm64": {
-      "url": "https://gh-proxy.com/https://github.com/Ludus-AdventureX/Ludus-AdventureX.github.io/releases/download/v0.2.3/Ludus-for-law-0.2.3-mac-arm64.dmg",
-      "backupUrl": "https://hk.gh-proxy.com/https://github.com/Ludus-AdventureX/Ludus-AdventureX.github.io/releases/download/v0.2.3/Ludus-for-law-0.2.3-mac-arm64.dmg",
-      "rawUrl": "https://github.com/Ludus-AdventureX/Ludus-AdventureX.github.io/releases/download/v0.2.3/Ludus-for-law-0.2.3-mac-arm64.dmg",
+      "url": "https://gh-proxy.com/https://github.com/Ludus-AdventureX/Ludus-AdventureX.github.io/releases/download/v0.2.4/Ludus-for-law-0.2.4-mac-arm64.dmg",
+      "backupUrl": "https://hk.gh-proxy.com/https://github.com/Ludus-AdventureX/Ludus-AdventureX.github.io/releases/download/v0.2.4/Ludus-for-law-0.2.4-mac-arm64.dmg",
+      "rawUrl": "https://github.com/Ludus-AdventureX/Ludus-AdventureX.github.io/releases/download/v0.2.4/Ludus-for-law-0.2.4-mac-arm64.dmg",
       "sizeMb": 355
     }
   }
