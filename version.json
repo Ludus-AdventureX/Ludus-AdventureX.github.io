@@ -1,18 +1,17 @@
 {
-  "version": "0.2.1",
+  "version": "0.2.2",
   "releasedAt": "2026-12-26",
-  "headline": "Ludus for law v0.2.1 正式更新",
+  "headline": "Ludus for law v0.2.2 外部 MCP 容错与降级升级",
   "highlights": [
-    "技能包与工作区安全升级：Windows 改用纯 Node UTF-8 流式解包修复 lawbox 中文乱码，单文件缺失不再拖垮整包；加固 Shell 钩子防绕过与工作区路径穿越拦截",
-    "MCP 与法条检索修复：修复配置保存中断对话；北大法宝无正文占位响应自动降级本地法条库，修正中文条号重复、已废止法规提示与网页抓取错误分类",
-    "文书工具链与精算升级：嵌入式 Python 完整支持 .docx/.xlsx 证据册与可选中文本层、全页「证据 N」页眉；支持强制 OCR、28pt 行距与隐藏表/合并单元格/修订审阅",
-    "引导与稳定性修复：持久化写入引入 fsync 与 Windows 锁重试；修复首次引导模型配置与 MCP 状态刷新，支持暂不支持工具调用的模型配置保存"
+    "外部 MCP 容错与自动降级全类修复：识别商业 MCP 在 isError:false 下伪装的未开通/积分不足/封装失败/仅元信息链接占位响应，立即触发本地离线法条库与公开检索降级，不再全量失败",
+    "MCP 协议握手与并发路由升级：补齐 tools/call 前 notifications/initialized 握手与过期会话自动重建，支持多行 SSE 与请求 ID 精准匹配；多工具连接器按意图评分截断并自动熔断，主对话与子助手 0ms 快速降级",
+    "错误分类与隐私守卫一致性修复：外部连接器 402/积分不足准确归类为连接器授权异常，不再误报大模型余额不足；失败检索不再误写入引证台账；法条类案专员允许读取自身公开网页检索缓存并保持 read/grep 隔离一致"
   ],
   "downloads": {
     "win32": {
-      "url": "https://gh-proxy.com/https://github.com/Ludus-AdventureX/Ludus-AdventureX.github.io/releases/download/v0.2.1/Ludus-for-law-Setup-0.2.1-win-x64.exe",
-      "backupUrl": "https://hk.gh-proxy.com/https://github.com/Ludus-AdventureX/Ludus-AdventureX.github.io/releases/download/v0.2.1/Ludus-for-law-Setup-0.2.1-win-x64.exe",
-      "rawUrl": "https://github.com/Ludus-AdventureX/Ludus-AdventureX.github.io/releases/download/v0.2.1/Ludus-for-law-Setup-0.2.1-win-x64.exe",
+      "url": "https://gh-proxy.com/https://github.com/Ludus-AdventureX/Ludus-AdventureX.github.io/releases/download/v0.2.2/Ludus-for-law-Setup-0.2.2-win-x64.exe",
+      "backupUrl": "https://hk.gh-proxy.com/https://github.com/Ludus-AdventureX/Ludus-AdventureX.github.io/releases/download/v0.2.2/Ludus-for-law-Setup-0.2.2-win-x64.exe",
+      "rawUrl": "https://github.com/Ludus-AdventureX/Ludus-AdventureX.github.io/releases/download/v0.2.2/Ludus-for-law-Setup-0.2.2-win-x64.exe",
       "sizeMb": 421
     },
     "darwin-arm64": {
