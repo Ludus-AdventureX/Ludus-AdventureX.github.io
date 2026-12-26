@@ -9,9 +9,9 @@
   ],
   "downloads": {
     "win32": {
-      "url": "https://gh-proxy.com/https://github.com/Ludus-AdventureX/Ludus-AdventureX.github.io/releases/download/v0.2.4/Ludus-for-law-Setup-0.2.4-win-x64.exe",
-      "backupUrl": "https://hk.gh-proxy.com/https://github.com/Ludus-AdventureX/Ludus-AdventureX.github.io/releases/download/v0.2.4/Ludus-for-law-Setup-0.2.4-win-x64.exe",
-      "rawUrl": "https://github.com/Ludus-AdventureX/Ludus-AdventureX.github.io/releases/download/v0.2.4/Ludus-for-law-Setup-0.2.4-win-x64.exe",
+      "url": "https://gh-proxy.com/https://github.com/Ludus-AdventureX/Ludus-AdventureX.github.io/releases/download/v0.2.5/Ludus-for-law-Setup-0.2.5-win-x64.exe",
+      "backupUrl": "https://hk.gh-proxy.com/https://github.com/Ludus-AdventureX/Ludus-AdventureX.github.io/releases/download/v0.2.5/Ludus-for-law-Setup-0.2.5-win-x64.exe",
+      "rawUrl": "https://github.com/Ludus-AdventureX/Ludus-AdventureX.github.io/releases/download/v0.2.5/Ludus-for-law-Setup-0.2.5-win-x64.exe",
       "sizeMb": 324
     },
     "darwin-arm64": {
