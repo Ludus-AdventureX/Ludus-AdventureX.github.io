@@ -1,11 +1,11 @@
 {
-  "version": "0.2.4",
+  "version": "0.2.5",
   "releasedAt": "2026-12-26",
-  "headline": "Ludus for law v0.2.4 多提供商与订阅登录升级",
+  "headline": "Ludus for law v0.2.5 Kimi 订阅深度修复与极简双卡界面",
   "highlights": [
-    "内置 Kimi Code OAuth 订阅登录（设备码授权 + 令牌自动刷新），并打通 OpenCode 全量原生订阅（ChatGPT / Codex、GitHub Copilot、SuperGrok、Claude Agent、OpenCode、Poe、LiteLLM 等）",
-    "无上限添加多个模型提供商，不覆盖原预设模型：原有主预设独立保留，支持同时接入多组 OAuth 订阅及 DeepSeek / 智谱 / MiniMax / 阿里百炼 / 火山方舟 / OpenRouter / Ollama 等接口",
-    "Onboard 引导第一步与「设置 → 模型连接」新增极简提供商管理卡片，对话左下角模型切换器支持按提供商分组一键切换"
+    "彻底修复 Kimi 订阅登录后无法对话的问题：新增主进程本地回环 Kimi 代理，锁定官方 KimiCLI 请求头绕过内核覆写，支持无重启自动刷新令牌与 401 自动重试，并校准 Kimi Coding 真实模型列表",
+    "精简模型接入体验：移除不稳定第三方 OAuth 项，保留 Kimi 订阅一键登录与无上限 API 提供商添加（独立保留原主预设模型不覆盖）",
+    "全新极简双卡 UI/UX：Onboard 与设置页统一为「Kimi 订阅 / API 提供商」双卡入口与清晰分组，减少冗余小字并明确区分订阅权限报错"
   ],
   "downloads": {
     "win32": {
@@ -15,9 +15,9 @@
       "sizeMb": 324
     },
     "darwin-arm64": {
-      "url": "https://gh-proxy.com/https://github.com/Ludus-AdventureX/Ludus-AdventureX.github.io/releases/download/v0.2.4/Ludus-for-law-0.2.4-mac-arm64.dmg",
-      "backupUrl": "https://hk.gh-proxy.com/https://github.com/Ludus-AdventureX/Ludus-AdventureX.github.io/releases/download/v0.2.4/Ludus-for-law-0.2.4-mac-arm64.dmg",
-      "rawUrl": "https://github.com/Ludus-AdventureX/Ludus-AdventureX.github.io/releases/download/v0.2.4/Ludus-for-law-0.2.4-mac-arm64.dmg",
+      "url": "https://gh-proxy.com/https://github.com/Ludus-AdventureX/Ludus-AdventureX.github.io/releases/download/v0.2.5/Ludus-for-law-0.2.5-mac-arm64.dmg",
+      "backupUrl": "https://hk.gh-proxy.com/https://github.com/Ludus-AdventureX/Ludus-AdventureX.github.io/releases/download/v0.2.5/Ludus-for-law-0.2.5-mac-arm64.dmg",
+      "rawUrl": "https://github.com/Ludus-AdventureX/Ludus-AdventureX.github.io/releases/download/v0.2.5/Ludus-for-law-0.2.5-mac-arm64.dmg",
       "sizeMb": 355
     }
   }
