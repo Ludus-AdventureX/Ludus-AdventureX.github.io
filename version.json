@@ -7,12 +7,20 @@
     "大版本底层升级与 macOS 支持应用内带进度条下载安装（自动容错国内/香港/GitHub 三线路）",
     "Windows 与 macOS 发布流水线重构提速（NSIS 切换高速 zlib 压缩 + Electron 缓存 + 新增 1 分钟极速热更新发布通道），并优化 Kimi Coding 思考档位兼容"
   ],
+  "patch": {
+    "runtimeVersion": "rt-1",
+    "url": "https://gh-proxy.com/https://github.com/Ludus-AdventureX/Ludus-AdventureX.github.io/releases/download/v0.2.6/ludus-patch-0.2.6.tar.gz",
+    "backupUrl": "https://hk.gh-proxy.com/https://github.com/Ludus-AdventureX/Ludus-AdventureX.github.io/releases/download/v0.2.6/ludus-patch-0.2.6.tar.gz",
+    "rawUrl": "https://github.com/Ludus-AdventureX/Ludus-AdventureX.github.io/releases/download/v0.2.6/ludus-patch-0.2.6.tar.gz",
+    "sha256": "a3e7ae2edc4b11f0ae4dd664d412074dc32cbfbf7055a8c61ab849e17c7ee4e7",
+    "sizeMb": 30.4
+  },
   "downloads": {
     "win32": {
-      "url": "https://gh-proxy.com/https://github.com/Ludus-AdventureX/Ludus-AdventureX.github.io/releases/download/v0.2.5/Ludus-for-law-Setup-0.2.5-win-x64.exe",
-      "backupUrl": "https://hk.gh-proxy.com/https://github.com/Ludus-AdventureX/Ludus-AdventureX.github.io/releases/download/v0.2.5/Ludus-for-law-Setup-0.2.5-win-x64.exe",
-      "rawUrl": "https://github.com/Ludus-AdventureX/Ludus-AdventureX.github.io/releases/download/v0.2.5/Ludus-for-law-Setup-0.2.5-win-x64.exe",
-      "sizeMb": 324
+      "url": "https://gh-proxy.com/https://github.com/Ludus-AdventureX/Ludus-AdventureX.github.io/releases/download/v0.2.6/Ludus-for-law-Setup-0.2.6-win-x64.exe",
+      "backupUrl": "https://hk.gh-proxy.com/https://github.com/Ludus-AdventureX/Ludus-AdventureX.github.io/releases/download/v0.2.6/Ludus-for-law-Setup-0.2.6-win-x64.exe",
+      "rawUrl": "https://github.com/Ludus-AdventureX/Ludus-AdventureX.github.io/releases/download/v0.2.6/Ludus-for-law-Setup-0.2.6-win-x64.exe",
+      "sizeMb": 417
     },
     "darwin-arm64": {
       "url": "https://gh-proxy.com/https://github.com/Ludus-AdventureX/Ludus-AdventureX.github.io/releases/download/v0.2.6/Ludus-for-law-0.2.6-mac-arm64.dmg",
