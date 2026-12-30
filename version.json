@@ -27,6 +27,14 @@
       "backupUrl": "https://hk.gh-proxy.com/https://github.com/Ludus-AdventureX/Ludus-AdventureX.github.io/releases/download/v0.2.6/Ludus-for-law-0.2.6-mac-arm64.dmg",
       "rawUrl": "https://github.com/Ludus-AdventureX/Ludus-AdventureX.github.io/releases/download/v0.2.6/Ludus-for-law-0.2.6-mac-arm64.dmg",
       "sizeMb": 376
+    },
+    "android": {
+      "url": "https://gh-proxy.com/https://github.com/Ludus-AdventureX/Ludus-AdventureX.github.io/releases/download/v0.2.7/Ludus-for-law-Mobile-0.2.7-android.apk",
+      "backupUrl": "https://hk.gh-proxy.com/https://github.com/Ludus-AdventureX/Ludus-AdventureX.github.io/releases/download/v0.2.7/Ludus-for-law-Mobile-0.2.7-android.apk",
+      "rawUrl": "https://github.com/Ludus-AdventureX/Ludus-AdventureX.github.io/releases/download/v0.2.7/Ludus-for-law-Mobile-0.2.7-android.apk",
+      "sizeMb": 30,
+      "version": "0.2.7",
+      "sha256": "e05d71e4ddc590df374da7d74507e73437404ccacec27929b4de668e5a75d223"
     }
   }
 }
