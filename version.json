@@ -1,25 +1,25 @@
 {
-  "version": "0.2.7",
+  "version": "0.2.8",
   "releasedAt": "2026-12-30",
-  "headline": "Ludus for law v0.2.7 手机伴侣 8 位码配对（Android Beta）",
+  "headline": "Ludus for law v0.2.8 移动端统一输入体验、全套 / @ # 快捷指令与丝滑流式缓冲",
   "highlights": [
-    "新增「配对手机」入口（Beta）：一键生成 8 位一次性配对码，与 Ludus Android 手机端秒级配对，全程 ECDH + AES-256-GCM 端到端加密，中继不留存任何案卷",
-    "手机端实时同步桌面端全部案件工作区、执行步骤、思考单行滚动条、蜂群法律专员卡片、待办进度清单与人工审批/确认卡片，支持外出手机审批与追问",
-    "手机端支持切换桌面端模型与思考深度、浏览/分享工作区文书，以及拍照或选择文件直接上传至桌面端只读 Sources/ 原件目录"
+    "移动端新建对话与对话中全面统一为同一套输入框：支持输入或点按 / 挂载法律技能（含蜂群模式）、@ 引用或上传本案材料、# 启动工作流与 SOP，实时生成可移除彩色标签芯片",
+    "除主列表页外，所有输入栏均支持快捷切换模型、思考深度与执行权限；自动精简长模型名称（如 DeepSeek R1、Kimi Code、GLM-4.7 Flash）并采用防重叠省略排版，彻底告别窄屏元素挤压",
+    "新增客户端 60fps 自适应流式文本缓冲与桌面端 45ms 增量推流、智能滚动锚定（上滑阅读不抢屏 + 悬浮回底按钮），并为页面推入/弹出、底部抽屉手势下拉、折叠面板与卡片全面加入流畅过渡动画"
   ],
   "patch": {
     "runtimeVersion": "rt-1",
-    "url": "https://gh-proxy.com/https://github.com/Ludus-AdventureX/Ludus-AdventureX.github.io/releases/download/v0.2.7/ludus-patch-0.2.7.tar.gz",
-    "backupUrl": "https://hk.gh-proxy.com/https://github.com/Ludus-AdventureX/Ludus-AdventureX.github.io/releases/download/v0.2.7/ludus-patch-0.2.7.tar.gz",
-    "rawUrl": "https://github.com/Ludus-AdventureX/Ludus-AdventureX.github.io/releases/download/v0.2.7/ludus-patch-0.2.7.tar.gz",
-    "sha256": "863f428503507214f0abbc3324c4e83f81337a725b29ea15063ab2cdd518807b",
+    "url": "https://gh-proxy.com/https://github.com/Ludus-AdventureX/Ludus-AdventureX.github.io/releases/download/v0.2.8/ludus-patch-0.2.8.tar.gz",
+    "backupUrl": "https://hk.gh-proxy.com/https://github.com/Ludus-AdventureX/Ludus-AdventureX.github.io/releases/download/v0.2.8/ludus-patch-0.2.8.tar.gz",
+    "rawUrl": "https://github.com/Ludus-AdventureX/Ludus-AdventureX.github.io/releases/download/v0.2.8/ludus-patch-0.2.8.tar.gz",
+    "sha256": "c8b188bea47a16d8cb60887c5fa1ca022245879f27c2133efa826517900ebb8d",
     "sizeMb": 30.4
   },
   "downloads": {
     "win32": {
-      "url": "https://gh-proxy.com/https://github.com/Ludus-AdventureX/Ludus-AdventureX.github.io/releases/download/v0.2.7/Ludus-for-law-Setup-0.2.7-win-x64.exe",
-      "backupUrl": "https://hk.gh-proxy.com/https://github.com/Ludus-AdventureX/Ludus-AdventureX.github.io/releases/download/v0.2.7/Ludus-for-law-Setup-0.2.7-win-x64.exe",
-      "rawUrl": "https://github.com/Ludus-AdventureX/Ludus-AdventureX.github.io/releases/download/v0.2.7/Ludus-for-law-Setup-0.2.7-win-x64.exe",
+      "url": "https://gh-proxy.com/https://github.com/Ludus-AdventureX/Ludus-AdventureX.github.io/releases/download/v0.2.8/Ludus-for-law-Setup-0.2.8-win-x64.exe",
+      "backupUrl": "https://hk.gh-proxy.com/https://github.com/Ludus-AdventureX/Ludus-AdventureX.github.io/releases/download/v0.2.8/Ludus-for-law-Setup-0.2.8-win-x64.exe",
+      "rawUrl": "https://github.com/Ludus-AdventureX/Ludus-AdventureX.github.io/releases/download/v0.2.8/Ludus-for-law-Setup-0.2.8-win-x64.exe",
       "sizeMb": 417
     },
     "darwin-arm64": {
